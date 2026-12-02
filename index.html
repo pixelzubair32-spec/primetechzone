@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prime Tech Zone - Free Core-Pointed Digital Marketing Crash Course & Marketing Services">
+    <title>Prime Tech Zone | Free Digital Marketing Crash Course</title>
+    <style>
+        :root {
+            --bg-main: #050508;
+            --bg-card: #0b0f19;
+            --bg-card-hover: #111827;
+            --bg-inner: #080b12;
+            --accent: #3b82f6;
+            --accent-bright: #60a5fa;
+            --accent-dark: #1d4ed8;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --border: #1e293b;
+            --success: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(5, 5, 8, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-bright);
+        }
+
+        /* Hero Banner */
+        .hero {
+            text-align: center;
+            padding: 4.5rem 1.5rem 3.5rem;
+            background: radial-gradient(circle at top, rgba(37, 99, 235, 0.2) 0%, #050508 68%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--accent-bright);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: #0b0f19;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent-bright);
+        }
+
+        .btn-whatsapp {
+            background: #16a34a;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+        }
+
+        .btn-whatsapp:hover {
+            background: #15803d;
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-header h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* About Card */
+        .about-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.2rem;
+            font-size: 1.05rem;
+            color: #e5e7eb;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .about-card p {
+            margin-bottom: 1.1rem;
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Progress Bar Box */
+        .progress-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.1rem 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--accent-bright);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #050508;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent-bright));
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* Course Controls */
+        .course-controls {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 220px;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Accordion Modules */
+        .module {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .module:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .module.completed {
+            border-color: rgba(34, 197, 94, 0.45);
+        }
+
+        .module-header {
+            padding: 1.15rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            background: var(--bg-card);
+            gap: 1rem;
+        }
+
+        .module-header:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .module-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            flex: 1;
+        }
+
+        .complete-check {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--success);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .module-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .module.completed .module-title {
+            color: #86efac;
+        }
+
+        .module-num {
+            color: var(--accent-bright);
+            margin-right: 0.4rem;
+        }
+
+        .toggle-icon {
+            font-size: 1.35rem;
+            color: var(--accent);
+            font-weight: bold;
+            transition: transform 0.25s;
+            flex-shrink: 0;
+        }
+
+        .module.active .toggle-icon {
+            transform: rotate(45deg);
+        }
+
+        .module-content {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg-inner);
+        }
+
+        .module.active .module-content {
+            display: block;
+        }
+
+        .module-content h4 {
+            color: var(--accent-bright);
+            margin: 1.2rem 0 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .module-content h4:first-child {
+            margin-top: 0;
+        }
+
+        .module-content ul {
+            padding-left: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #d1d5db;
+        }
+
+        .module-content li {
+            margin-bottom: 0.45rem;
+        }
+
+        .module-content p {
+            color: #d1d5db;
+            margin-bottom: 0.7rem;
+        }
+
+        code {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-bright);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .highlight-box {
+            background: rgba(37, 99, 235, 0.1);
+            border-left: 3px solid var(--accent);
+            padding: 0.85rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin: 0.8rem 0;
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-box a {
+            color: var(--accent-bright);
+            font-weight: 600;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid #334155;
+            padding: 0.38rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-status {
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+            min-height: 1.2rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #16a34a;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.8rem 1.15rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 24px rgba(22, 163, 74, 0.45);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .floating-wa:hover {
+            background: #15803d;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: #030305;
+        }
+
+        /* Print / Save PDF Styling */
+        @media print {
+            header, .hero .btn-group, .course-controls, .progress-wrapper, .complete-check, .toggle-icon, .floating-wa, .copy-btn, .contact-form {
+                display: none !important;
+            }
+            body, .about-card, .module, .module-content, .contact-grid {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border-color: #cccccc !important;
+                box-shadow: none !important;
+            }
+            .module-content {
+                display: block !important;
+            }
+            .module-title, .module-num, .module-content h4, code, a {
+                color: #0f172a !important;
+            }
+            .module-content p, .module-content li, .about-card p {
+                color: #111827 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Prime <span>Tech Zone</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#crash-course">Crash Course</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <span class="badge">100% Free Core-Pointed Notes</span>
+        <h1>Master Digital Marketing with <span>Prime Tech Zone</span></h1>
+        <p>A structured, no-fluff crash course covering everything from Website Fundamentals to SEO, Paid Ads, and Google AdSense Monetization.</p>
+        <div class="btn-group">
+            <a href="#crash-course" class="btn btn-primary">Start Free Crash Course</a>
+            <a href="https://wa.me/918076711432?text=Hi%20Prime%20Tech%20Zone%2C%20I%20want%20to%20discuss%20digital%20marketing." target="_blank" class="btn btn-whatsapp">WhatsApp Now</a>
+            <a href="#contact" class="btn btn-outline">Hire for Marketing</a>
+        </div>
+    </div>
+
+    <main class="container">
+
+        <!-- SECTION 1: ABOUT -->
+        <section id="about">
+            <div class="section-header">
+                <h2>About Prime Tech Zone</h2>
+                <p>Our mission, free learning resources, and digital growth vision</p>
+            </div>
+            <div class="about-card">
+                <p>Welcome to <strong>Prime Tech Zone</strong>, your dedicated hub for practical digital marketing education and business growth solutions. Our primary objective is simple: to provide a completely free, core-pointed Digital Marketing Crash Course that eliminates unnecessary theory and focuses strictly on real-world, actionable skills. Whether you are a student, freelancer, or small business owner, our structured notes are designed to help you understand how websites, search engines, and paid advertising work from the ground up.</p>
+                <p>At Prime Tech Zone, we believe quality digital education should be accessible to everyone without expensive paywalls. Instead of scattering information across dozens of confusing tutorials, we have compiled every essential module—from website infrastructure, On-Page, Off-Page, and Technical SEO to Google Ads, Meta Ads, Analytics, and AdSense monetization—into one clean, easy-to-follow crash file.</p>
+                <p>Beyond free learning, Prime Tech Zone also helps brands and entrepreneurs scale their online presence. If you want to build a high-converting website, rank higher on Google, or run profitable ad campaigns, you can connect directly with us through our contact section to get your digital marketing handled professionally.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CRASH COURSE -->
+        <section id="crash-course">
+            <div class="section-header">
+                <h2>Digital Marketing Crash Course</h2>
+                <p>Complete 11-module sequential crash file — check off completed modules &amp; save as PDF anytime</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-wrapper">
+                <div class="progress-top">
+                    <span id="progressText">Course Progress: 0 / 11 Modules Completed</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="course-controls">
+                <input type="text" id="searchInput" class="search-box" placeholder="Search topics (e.g., AdSense, Backlinks, CPC, Robots.txt, GA4)...">
+                <button class="btn btn-outline" onclick="toggleAll(true)">Expand All</button>
+                <button class="btn btn-outline" onclick="toggleAll(false)">Collapse All</button>
+                <button class="btn btn-primary" onclick="downloadCoursePDF()">Download / Print PDF</button>
+            </div>
+
+            <div id="modulesContainer">
+
+                <!-- Module 1 -->
+                <div class="module active" data-module="1">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 1 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">01.</span> Website Fundamentals &amp; Infrastructure</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>What is a Website?</h4>
+                        <p>A website is a collection of interconnected webpages that showcases your content, business, or services online. We create websites to build trust and generate leads for sales or business growth.</p>
+                        
+                        <h4>Types of Websites</h4>
+                        <ul>
+                            <li><strong>E-Commerce (Commercial / Transactional):</strong> Built to sell products or services directly online.</li>
+                            <li><strong>Non-E-Commerce (Informational / Lead Generation):</strong> Built to share information, blogs, or capture business inquiries.</li>
+                        </ul>
+
+                        <h4>Core Infrastructure &amp; Tools</h4>
+                        <ul>
+                            <li><strong>Domain:</strong> The unique web address of your website (e.g., primetechzone.github.io).</li>
+                            <li><strong>Hosting:</strong> Online server space that stores your website's files, images, and code.</li>
+                            <li><strong>Web Builder:</strong> A tool that enables you to create any type of website easily.</li>
+                            <li><strong>WordPress:</strong> A popular Content Management System (CMS) that lets you build websites without coding using simple drag-and-drop tools.</li>
+                            <li><strong>Theme:</strong> The overall visual template that controls the design, colors, and layout of your website.</li>
+                            <li><strong>Plugins:</strong> Add-on tools that bring extra features to your site (for example, installing a plugin to add a live chat button).</li>
+                            <li><strong>Canva:</strong> An online graphic design platform that simplifies visual creation compared to complex software like Photoshop.</li>
+                            <li><strong>SSL (Secure Sockets Layer):</strong> Security technology that encrypts data and protects your website from bugs and cyberattacks.</li>
+                            <li><strong>HTTPS (Hypertext Transfer Protocol Secure):</strong> The secure version of HTTP, indicating your website has an active SSL certificate.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="module" data-module="2">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 2 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">02.</span> Search Engine Working &amp; SEO Overview</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>SERP &amp; Website Traffic</h4>
+                        <ul>
+                            <li><strong>SERP (Search Engine Results Page):</strong> The page of results displayed by Google in response to a user's search query.</li>
+                            <li><strong>Traffic:</strong> The visitors who land on your website.</li>
+                            <li><strong>Organic Traffic:</strong> Visitors who discover and visit your website naturally through unpaid search results.</li>
+                            <li><strong>Paid Traffic:</strong> Visitors who arrive via paid advertisements (Google Ads, Meta Ads).</li>
+                            <li><strong>Referral Traffic:</strong> Visitors who click a link to your site from another website.</li>
+                        </ul>
+
+                        <h4>What is SEO &amp; How Does It Work?</h4>
+                        <p><strong>SEO (Search Engine Optimization)</strong> is the strategy of optimizing your website to increase organic traffic using search engine guidelines and tools.</p>
+                        <ul>
+                            <li><strong>1. Crawl:</strong> Google bots scan links across the web to discover your webpages.</li>
+                            <li><strong>2. Index:</strong> Google stores, reads, and analyzes your content in its database.</li>
+                            <li><strong>3. Score:</strong> The algorithm evaluates keywords, backlinks, and page speed.</li>
+                            <li><strong>4. Rank:</strong> The best, most relevant pages display on Page 1 of search results.</li>
+                        </ul>
+
+                        <h4>Main Parts &amp; Morality of SEO</h4>
+                        <ul>
+                            <li><strong>On-Page SEO:</strong> Optimizing everything directly on your website (100% under your direct control) — keywords, content quality, meta titles, descriptions, and URLs.</li>
+                            <li><strong>Off-Page SEO:</strong> Actions taken outside your website (indirect control) — building backlinks and increasing Domain Authority.</li>
+                            <li><strong>Technical SEO:</strong> Ensuring fast site speed, mobile responsiveness, clean crawling, and proper indexing for peak performance.</li>
+                            <li><strong>Local SEO:</strong> Optimizing your online presence to attract nearby customers.</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <strong>SEO Analogy:</strong> On-Page is what your website says (knowledge). Off-Page is what others say about you (reputation). Technical SEO is your site's internal health (speed &amp; clean structure). Local SEO is your neighborhood presence.
+                        </div>
+
+                        <h4>Types of SEO Hats</h4>
+                        <ul>
+                            <li><strong>White Hat SEO:</strong> 100% original, unique content following search guidelines; safe for long-term high rankings.</li>
+                            <li><strong>Grey Hat SEO:</strong> Modifying or spinning existing content; carries a moderate risk of algorithm ranking drops.</li>
+                            <li><strong>Black Hat SEO:</strong> 100% duplicate content, spam links, and manipulating rules; extreme risk of permanent Google bans.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="module" data-module="3">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 3 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">03.</span> Keyword Research &amp; On-Page SEO</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>Keyword Research Basics</h4>
+                        <p><strong>Keyword Research</strong> is finding the exact words and phrases people type into search engines to find information, products, or services. The goal is to pick keywords with <strong>high search volume and low competition</strong> to rank faster.</p>
+                        <ul>
+                            <li><strong>Short-Tail Keywords:</strong> Broad, 1–2 words (e.g., <em>"shoes"</em>) — high traffic, very hard to rank.</li>
+                            <li><strong>Long-Tail Keywords:</strong> Specific, 3+ words (e.g., <em>"best running shoes for men"</em>) — lower traffic, easier to rank, higher conversion rate.</li>
+                            <li><strong>Top Tools:</strong> Google Keyword Planner (checks monthly search volume and competition), Ahrefs, Semrush, and Ubersuggest.</li>
+                            <li><strong>Keyword Ranking:</strong> The exact position of your webpage on Google for a specific keyword.</li>
+                        </ul>
+
+                        <h4>4 Types of Search Intent</h4>
+                        <ul>
+                            <li><strong>Informational:</strong> Looking for answers or knowledge (e.g., <em>"how to tie a tie"</em>, <em>"what is SEO"</em>).</li>
+                            <li><strong>Navigational:</strong> Looking for a specific website or login page (e.g., <em>"facebook login"</em>, <em>"netflix"</em>).</li>
+                            <li><strong>Commercial:</strong> Researching and comparing options before buying (e.g., <em>"best running shoes 2026"</em>, <em>"iPhone 16 vs Galaxy S24"</em>).</li>
+                            <li><strong>Transactional:</strong> Ready to buy or take immediate action (e.g., <em>"buy cheap domain name"</em>, <em>"order pizza online"</em>).</li>
+                        </ul>
+
+                        <h4>Content Plagiarism &amp; Copyright</h4>
+                        <ul>
+                            <li><strong>Plagiarism:</strong> Copying someone else's content and publishing it as your own. Duplicate pages won't rank and risk Google penalties or <strong>DMCA (Digital Millennium Copyright Act)</strong> legal takedowns.</li>
+                            <li><strong>Fix:</strong> Always write 100% original content, or use canonical tags when duplicate URLs are unavoidable.</li>
+                            <li><strong>Plagiarism Tools:</strong> Copyscape, Quetext, DupliChecker.</li>
+                        </ul>
+
+                        <h4>Meta Title &amp; Meta Description Rules</h4>
+                        <ul>
+                            <li><strong>Meta Title (Title Tag):</strong> Clickable headline shown in search results. Keep length between <strong>50–60 characters</strong>, place the primary keyword near the front, end with your brand name separated by a pipe (<code>|</code>) or dash (<code>-</code>), keep every page title unique, and avoid repeating words.</li>
+                            <li><strong>Meta Description:</strong> The short summary snippet displayed below the meta title that encourages users to click.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="module" data-module="4">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 4 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">04.</span> Off-Page SEO, Linking &amp; Authority</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>3 Types of Linking</h4>
+                        <p>Linking connects one webpage to another to pass authority and help users navigate:</p>
+                        <ul>
+                            <li><strong>1. Internal Linking:</strong> Links connecting different pages within the same website domain.</li>
+                            <li><strong>2. External (Outbound) Linking:</strong> Links from your website pointing out to another website.</li>
+                            <li><strong>3. Backlinks (Inbound Links):</strong> Links from external websites pointing back to your website.</li>
+                        </ul>
+
+                        <h4>Top 5 Backlink Building Methods</h4>
+                        <ul>
+                            <li><strong>Guest Blogging:</strong> Writing a valuable article on another website to earn a backlink.</li>
+                            <li><strong>Business Listings (Local Citations):</strong> Adding your business name, address, phone, and website link to trusted directories.</li>
+                            <li><strong>Q&amp;A Platforms (Quora):</strong> Answering relevant user questions and citing your webpage as a helpful resource.</li>
+                            <li><strong>Web 2.0:</strong> Publishing micro-content on free blogging platforms to link back to your main site.</li>
+                            <li><strong>Infographics:</strong> Sharing visual data graphics that other blogs embed with a credit link to you.</li>
+                        </ul>
+
+                        <h4>Website Authority Metrics (1–100 Scale)</h4>
+                        <ul>
+                            <li><strong>DA (Domain Authority - Moz):</strong> Predicts overall website ranking strength based on backlinks.</li>
+                            <li><strong>PA (Page Authority - Moz):</strong> Measures the ranking strength of a single specific webpage.</li>
+                            <li><strong>DR (Domain Rating - Ahrefs):</strong> Measures the strength of your entire backlink profile compared to other sites.</li>
+                            <li><strong>UR (URL Rating - Ahrefs):</strong> Measures the backlink strength of one specific URL.</li>
+                            <li><strong>Authority Score (Semrush):</strong> Overall domain quality score combining backlinks, organic traffic, and spam signals.</li>
+                            <li><strong>Spam Score (Moz):</strong> Percentage risk of a site having toxic/spammy backlinks (<strong>lower % is better</strong>).</li>
+                        </ul>
+
+                        <h4>Anchor Text</h4>
+                        <ul>
+                            <li><strong>Exact Match Anchor:</strong> Clickable text matches the exact target keyword (e.g., linking the word <em>"SEO"</em> to an SEO guide).</li>
+                            <li><strong>Partial / Generic Match Anchor:</strong> Phrases like <em>"know more"</em> or <em>"Click Here"</em> or keyword variations redirecting to a resource page.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="module" data-module="5">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 5 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">05.</span> Technical SEO, Site Health &amp; Errors</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>Robots.txt File</h4>
+                        <p>A plain text file at the root of your site that acts as a roadmap telling search engine bots where they can or cannot crawl, preventing bots from wasting crawl budget on unimportant pages.</p>
+                        <div class="highlight-box">
+                            <strong>Golden Rule:</strong> <code>robots.txt</code> blocks <em>crawling</em>, NOT <em>indexing</em>. If a blocked page has external backlinks, Google may still index the URL. Always use a <code>noindex</code> meta tag if you want a page completely hidden from search results.
+                        </div>
+
+                        <h4>Sitemaps &amp; Priority</h4>
+                        <ul>
+                            <li><strong>XML Sitemap:</strong> A URL blueprint file submitted to Google Search Console to help bots discover and crawl new or updated pages quickly.</li>
+                            <li><strong>HTML Sitemap:</strong> A user-friendly webpage listing all sections of your site so human visitors can navigate easily.</li>
+                            <li><strong>Priority (0.0 to 1.0):</strong> Indicates which pages matter most on your site (e.g., Homepage = <code>1.0</code>, Blog Post = <code>0.6</code>).</li>
+                        </ul>
+
+                        <h4>Page Speed, 404 Errors &amp; Redirections</h4>
+                        <ul>
+                            <li><strong>Ideal Load Speed:</strong> 3–4 seconds (maximum 5 seconds). Avoid excessive plugins and heavy scripts; maintain a balanced <strong>70% content to 30% graphics</strong> ratio.</li>
+                            <li><strong>404 Not Found Error:</strong> Occurs when a requested URL does not exist. Unfixed 404s waste crawl budget and destroy backlink authority.</li>
+                            <li><strong>301 Redirection:</strong> Permanent redirect from an old URL to a new URL (passes SEO value).</li>
+                            <li><strong>302 Redirection:</strong> Temporary redirect from an old URL to a new URL.</li>
+                            <li><strong>URL Removal Tool:</strong> A Google Search Console tool used to request immediate temporary removal of URLs from Google Search.</li>
+                        </ul>
+
+                        <h4>Schema, Canonical &amp; Core Web Vitals</h4>
+                        <ul>
+                            <li><strong>Schema Markup:</strong> Backend structured data code that helps search engines understand content context and display <strong>Rich Snippets</strong> (star ratings, FAQs, prices).</li>
+                            <li><strong>Canonical Tag:</strong> Specifies the master version of a webpage to prevent duplicate content penalties.</li>
+                            <li><strong>LCP (Largest Contentful Paint):</strong> Measures <em>Loading Speed</em> — how quickly the main content loads on screen.</li>
+                            <li><strong>INP (Interaction to Next Paint):</strong> Measures <em>Responsiveness</em> — how fast the page reacts when a user clicks or taps.</li>
+                            <li><strong>CLS (Cumulative Layout Shift):</strong> Measures <em>Visual Stability</em> — ensures buttons and text don't unexpectedly jump around while the page loads.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 6 -->
+                <div class="module" data-module="6">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 6 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">06.</span> Local SEO (Google Business Profile)</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>Google My Business (Google Business Profile)</h4>
+                        <p>A free tool by Google that displays your local business on Google Search and Google Maps.</p>
+                        <ul>
+                            <li><strong>Primary Goal:</strong> Rank in the <strong>Local 3-Pack</strong> (the top 3 map listings shown for <em>"near me"</em> searches).</li>
+                            <li><strong>NAP Consistency:</strong> Keep your <strong>Name, Address, and Phone number</strong> 100% identical across your website, Google profile, and all online directories.</li>
+                            <li><strong>Key Ranking Features:</strong> Authentic customer reviews, high-quality photos, accurate business hours, and direct Call / Directions action buttons.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 7 -->
+                <div class="module" data-module="7">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 7 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">07.</span> Analytics &amp; Performance Tracking</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>Google Search Console (GSC)</h4>
+                        <p>A free health and search performance monitor for your website straight from Google.</p>
+                        <ul>
+                            <li><strong>Indexing:</strong> Lets you check if Google has stored your pages and allows you to manually request indexing for new pages.</li>
+                            <li><strong>Performance Tracking:</strong> Shows total Clicks, Impressions, Average CTR (Click-Through Rate), and keyword positions.</li>
+                            <li><strong>Disavow Tool:</strong> A GSC feature that lets site owners ask Google to ignore toxic or spammy backlinks pointing to their site.</li>
+                        </ul>
+
+                        <h4>Bounce Rate &amp; How to Reduce It</h4>
+                        <p><strong>Bounce Rate</strong> is the percentage of visitors who land on your webpage and leave without clicking anything else (<em>Arrive &rarr; Do nothing &rarr; Leave</em>). A low bounce rate is generally good, while a high bounce rate signals poor engagement.</p>
+                        <ul>
+                            <li>Speed up your website loading time.</li>
+                            <li>Put the main answer or core value right at the top of the page.</li>
+                            <li>Add internal links to other relevant pages.</li>
+                            <li>Avoid annoying pop-ups that block content.</li>
+                        </ul>
+
+                        <h4>Google Analytics 4 (GA4)</h4>
+                        <p>An advanced analytics tool used to track deep user behavior. GA4 records every user interaction—such as page clicks, scroll depth, video views, file downloads, and purchases—as an individual <strong>"Event"</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Module 8 -->
+                <div class="module" data-module="8">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 8 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">08.</span> Social Media Marketing &amp; Meta Ads</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>SMO vs. SMM</h4>
+                        <ul>
+                            <li><strong>SMO (Social Media Optimization):</strong> Organic (free) growth strategies on social media platforms through posts, reels, and community engagement.</li>
+                            <li><strong>SMM (Social Media Marketing):</strong> Paid marketing on social media platforms by running targeted ad campaigns.</li>
+                        </ul>
+
+                        <h4>Meta Ads &amp; Meta Pixel</h4>
+                        <ul>
+                            <li><strong>Meta Ads:</strong> Paid advertising platform covering Facebook, Instagram, Messenger, and Audience Network.</li>
+                            <li><strong>Meta Pixel:</strong> A small piece of tracking code installed on your website to record conversions/sales and retarget website visitors with ads.</li>
+                        </ul>
+
+                        <h4>7 Steps to Run a Meta Ad Campaign</h4>
+                        <ul>
+                            <li><strong>#1 Ad Objective / Goal:</strong> Choose the result you want (Leads, Sales, Website Traffic, Awareness).</li>
+                            <li><strong>#2 Ad Title (Headline):</strong> Write a clear, catchy headline that grabs attention.</li>
+                            <li><strong>#3 Ad Description / Primary Text:</strong> Explain your offer, benefits, and context clearly.</li>
+                            <li><strong>#4 Ad Media:</strong> Upload high-converting visuals (image, carousel, or video).</li>
+                            <li><strong>#5 Button Label (CTA):</strong> Select an action button like <em>Call Now</em>, <em>Learn More</em>, or <em>Shop Now</em>.</li>
+                            <li><strong>#6 Target Audience:</strong> Define your ideal audience by Location, Age, Gender, and Interests.</li>
+                            <li><strong>#7 Budget &amp; Schedule:</strong> Set your daily or lifetime ad spend budget.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 9 -->
+                <div class="module" data-module="9">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 9 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">09.</span> Paid Advertising (Google Ads)</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>Google Ads &amp; Main Campaign Types</h4>
+                        <p><strong>Google Ads</strong> is Google's paid advertising network that allows you to bid to appear immediately at the top of search results and across partner sites.</p>
+                        <ul>
+                            <li><strong>Search Ads:</strong> Text ads appearing at the top or bottom of Google search results.</li>
+                            <li><strong>Display Ads:</strong> Visual image banners shown across millions of websites and mobile apps. <em>Top Static Sizes:</em> <code>300x250</code> (All-rounder), <code>728x90</code> (Desktop top), <code>320x100</code> (Mobile), and <code>1200x628</code> / <code>1200x1200</code>.</li>
+                            <li><strong>Shopping Ads:</strong> Product listings showing product photo, title, and price for direct shopping searches.</li>
+                            <li><strong>Video Ads:</strong> Skippable or non-skippable video ads shown on YouTube.</li>
+                            <li><strong>App Campaigns:</strong> Automated ads across Google properties to drive mobile app installs.</li>
+                        </ul>
+
+                        <h4>Campaign Structure &amp; Key Terms</h4>
+                        <ul>
+                            <li><strong>Ad Group:</strong> A sub-container inside a campaign that groups tightly related keywords with matching ads.</li>
+                            <li><strong>Negative Keywords:</strong> Words you exclude so Google does not waste money showing your ads on irrelevant searches.</li>
+                            <li><strong>Ad Position &amp; Landing Page:</strong> Ad position is where your ad appears on the page; the <strong>Landing Page</strong> is the dedicated page a user reaches after clicking your ad.</li>
+                            <li><strong>Sitelink Extensions:</strong> Extra clickable links displayed beneath your ad description (e.g., <em>About Us</em>, <em>Contact Us</em>, <em>Courses</em>).</li>
+                            <li><strong>Remarketing:</strong> Showing targeted ads to users who previously interacted with your website or Campaign A via a follow-up Campaign B.</li>
+                        </ul>
+
+                        <h4>Bidding Metrics &amp; Profit Math (CPC, CPM, CPA)</h4>
+                        <ul>
+                            <li><strong>CPC (Cost Per Click):</strong> You pay each time someone clicks your ad (<em>Avg. CPC</em> = average across clicks; <em>Actual CPC</em> = exact amount paid for a single click).</li>
+                            <li><strong>CPM (Cost Per Mille):</strong> You pay for every 1,000 ad impressions (views).</li>
+                            <li><strong>CPA (Cost Per Acquisition / Conversion):</strong> How much ad spend it costs to generate one customer/sale.</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <strong>CPA Profitability Example:</strong> Suppose a product costs you ₹200 and you sell it for ₹500, giving you a <strong>gross profit of ₹300</strong>. If your CPA to get that sale is ₹1,000, you suffer a <strong>net loss of ₹700</strong>. You only make a real net profit when your profit per product is higher than your CPA (<strong>Low CPA + High Sales = Profit</strong>).
+                        </div>
+
+                        <h4>Keyword Match Types &amp; Ad Rank</h4>
+                        <ul>
+                            <li><strong>Exact Match <code>[keyword]</code>:</strong> Highest precision; shows ads only for the exact search intent.</li>
+                            <li><strong>Phrase Match <code>"keyword"</code>:</strong> Balanced control; matches searches containing the core phrase with words before or after.</li>
+                            <li><strong>Broad Match (no symbols):</strong> Widest reach; uses Google AI to match related searches and synonyms.</li>
+                            <li><strong>Quality Score (1–10):</strong> Google rates your keyword relevance based on <em>Expected CTR</em>, <em>Ad Relevance</em>, and <em>Landing Page Experience</em>.</li>
+                            <li><strong>Ad Rank Formula:</strong> <code>Max CPC Bid × Quality Score = Ad Rank</code>. A high Quality Score lowers your Actual CPC and lets you beat competitors even with a lower bid.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 10 -->
+                <div class="module" data-module="10">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 10 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">10.</span> Digital Channels (Email, Video, E-Commerce &amp; Affiliate)</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <ul>
+                            <li><strong>Email Marketing:</strong> Sending targeted messages directly to a list of subscribers to build relationships, generate leads, and boost repeat sales.</li>
+                            <li><strong>Video Marketing:</strong> Using video content to explain products faster than text, build brand trust, and drive conversions.</li>
+                            <li><strong>Google Merchant Center (GMC):</strong> A dedicated Google platform built for e-commerce businesses to upload product feeds and sell physical products on Google Shopping.</li>
+                            <li><strong>E-Commerce Marketing:</strong> Driving qualified traffic to an online store and converting visitors into buyers using paid ads, SEO, and customer retention workflows.</li>
+                            <li><strong>Affiliate Marketing:</strong> A performance-based commission system where you earn money by recommending other companies' products through a unique tracking link.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 11 -->
+                <div class="module" data-module="11">
+                    <div class="module-header" onclick="toggleModule(this, event)">
+                        <div class="module-left">
+                            <input type="checkbox" class="complete-check" title="Mark Module 11 as completed" onchange="updateProgress()">
+                            <span class="module-title"><span class="module-num">11.</span> Website Monetization &amp; Google AdSense</span>
+                        </div>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="module-content">
+                        <h4>What is Google AdSense?</h4>
+                        <p><strong>Google AdSense</strong> is Google's official monetization program that lets creators earn money by displaying targeted ads on their websites or YouTube channels. The <strong>minimum payout threshold is $100</strong>.</p>
+
+                        <h4>AdSense Approval Rules</h4>
+                        <ul>
+                            <li><strong>100% Original Content:</strong> Zero plagiarism or copied articles.</li>
+                            <li><strong>Mandatory Trust Pages:</strong> Your website must have clear <em>About Us</em>, <em>Contact Us</em>, and <em>Privacy Policy</em> pages.</li>
+                            <li><strong>Age Requirement:</strong> Applicant must be <strong>18+</strong> (or apply under a parent/guardian's account).</li>
+                            <li><strong>Golden Rule:</strong> <strong>NEVER click your own ads</strong> — doing so causes invalid click activity and leads to a permanent account ban.</li>
+                        </ul>
+
+                        <h4>6-Step Website Monetization Roadmap</h4>
+                        <ul>
+                            <li><strong>Step 1:</strong> Create a clean website or YouTube channel.</li>
+                            <li><strong>Step 2:</strong> Build steady organic traffic with high-quality, original content.</li>
+                            <li><strong>Step 3:</strong> Apply for a Google AdSense account and connect your site.</li>
+                            <li><strong>Step 4:</strong> Get your site reviewed and approved by AdSense.</li>
+                            <li><strong>Step 5:</strong> Place ad units and display ads on your platform.</li>
+                            <li><strong>Step 6:</strong> Reach $100 and receive direct bank payouts.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: CONTACT -->
+        <section id="contact">
+            <div class="section-header">
+                <h2>Contact &amp; Marketing Services</h2>
+                <p>Want to grow your business online? Reach out directly for digital marketing services</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's Grow Your Brand</h3>
+                    <p>Need help with Website Creation, SEO Ranking, Google Ads, or Social Media Marketing? Contact directly via Email, Phone, or WhatsApp.</p>
+                    
+                    <div class="contact-box">
+                        <a href="mailto:pixelzubair32@gmail.com">pixelzubair32@gmail.com</a>
+                        <button type="button" class="copy-btn" onclick="copyText('pixelzubair32@gmail.com', this)">Copy Email</button>
+                    </div>
+
+                    <div class="contact-box">
+                        <a href="tel:+918076711432">+91 8076711432</a>
+                        <button type="button" class="copy-btn" onclick="copyText('8076711432', this)">Copy Number</button>
+                    </div>
+
+                    <div class="btn-group" style="justify-content: flex-start; margin-top: 1.2rem;">
+                        <a href="https://wa.me/918076711432?text=Hello%20Prime%20Tech%20Zone%2C%20I%20need%20digital%20marketing%20services." target="_blank" class="btn btn-whatsapp">Chat on WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Direct Inbox Form (Web3Forms) -->
+                <form class="contact-form" id="directContactForm" onsubmit="submitDirectForm(event)">
+                    <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your free key from web3forms.com -->
+                    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                    <input type="hidden" name="subject" value="New Marketing Inquiry - Prime Tech Zone">
+
+                    <input type="text" name="name" id="senderName" placeholder="Your Name" required>
+                    <input type="email" name="email" id="senderEmail" placeholder="Your Email Address" required>
+                    <input type="tel" name="phone" id="senderPhone" placeholder="Your Phone / WhatsApp Number">
+                    <select name="service" id="serviceType">
+                        <option value="Digital Marketing Inquiry">Select Service Needed</option>
+                        <option value="Website Development">Website Creation / WordPress</option>
+                        <option value="SEO Optimization">SEO (On-Page / Off-Page / Local)</option>
+                        <option value="Google & Meta Ads">Paid Ads (Google Ads / Meta Ads)</option>
+                        <option value="Full Digital Marketing">Complete Digital Marketing</option>
+                    </select>
+                    <textarea name="message" id="senderMessage" rows="4" placeholder="Tell us about your business or marketing goal..." required></textarea>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Send Message Directly</button>
+                    <div class="form-status" id="formStatus"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918076711432?text=Hi%20Prime%20Tech%20Zone%2C%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" class="floating-wa" title="Chat on WhatsApp">
+        <span>WhatsApp: 8076711432</span>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>Prime Tech Zone</strong> (primetechzone.github.io) | Contact: <a href="tel:+918076711432" style="color: var(--accent-bright); text-decoration: none;">+91 8076711432</a> &bull; <a href="mailto:pixelzubair32@gmail.com" style="color: var(--accent-bright); text-decoration: none;">pixelzubair32@gmail.com</a></p>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = "prime_tech_zone_completed_modules";
+
+        // Toggle Single Module (ignores clicks on checkbox)
+        function toggleModule(headerElement, event) {
+            if (event && event.target.classList.contains('complete-check')) {
+                return;
+            }
+            const module = headerElement.parentElement;
+            module.classList.toggle('active');
+        }
+
+        // Expand or Collapse All Modules
+        function toggleAll(expand) {
+            const modules = document.querySelectorAll('.module');
+            modules.forEach(mod => {
+                if (expand) {
+                    mod.classList.add('active');
+                } else {
+                    mod.classList.remove('active');
+                }
+            });
+        }
+
+        // Download / Print Crash Course as PDF
+        function downloadCoursePDF() {
+            const modules = document.querySelectorAll('.module');
+            const prevStates = Array.from(modules).map(m => m.classList.contains('active'));
+            modules.forEach(m => m.classList.add('active'));
+            window.print();
+            setTimeout(() => {
+                modules.forEach((m, idx) => {
+                    if (!prevStates[idx]) m.classList.remove('active');
+                });
+            }, 500);
+        }
+
+        // Progress Bar & Checkbox Persistence
+        function updateProgress() {
+            const modules = document.querySelectorAll('.module');
+            const completedIds = [];
+
+            modules.forEach(mod => {
+                const checkbox = mod.querySelector('.complete-check');
+                const id = mod.getAttribute('data-module');
+                if (checkbox.checked) {
+                    mod.classList.add('completed');
+                    completedIds.push(id);
+                } else {
+                    mod.classList.remove('completed');
+                }
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds));
+
+            const total = modules.length;
+            const done = completedIds.length;
+            const percent = Math.round((done / total) * 100);
+
+            document.getElementById('progressText').innerText = `Course Progress: ${done} / ${total} Modules Completed`;
+            document.getElementById('progressPercent').innerText = `${percent}%`;
+            document.getElementById('progressFill').style.width = `${percent}%`;
+        }
+
+        function loadSavedProgress() {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            document.querySelectorAll('.module').forEach(mod => {
+                const id = mod.getAttribute('data-module');
+                if (saved.includes(id)) {
+                    mod.querySelector('.complete-check').checked = true;
+                }
+            });
+            updateProgress();
+        }
+
+        // Live Search Filter inside Crash Course
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const filter = this.value.toLowerCase();
+            const modules = document.querySelectorAll('.module');
+
+            modules.forEach(mod => {
+                const text = mod.innerText.toLowerCase();
+                if (text.includes(filter)) {
+                    mod.style.display = 'block';
+                    if (filter.length > 1) {
+                        mod.classList.add('active');
+                    }
+                } else {
+                    mod.style.display = 'none';
+                }
+            });
+        });
+
+        // Copy Email or Phone Helper
+        function copyText(value, btn) {
+            navigator.clipboard.writeText(value).then(() => {
+                const original = btn.innerText;
+                btn.innerText = "Copied!";
+                setTimeout(() => btn.innerText = original, 2000);
+            });
+        }
+
+        // Direct Form Submission via Web3Forms (with mailto fallback if key isn't added yet)
+        async function submitDirectForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const statusEl = document.getElementById('formStatus');
+            const submitBtn = document.getElementById('submitBtn');
+            const accessKey = form.querySelector('input[name="access_key"]').value.trim();
+
+            const name = document.getElementById('senderName').value;
+            const email = document.getElementById('senderEmail').value;
+            const phone = document.getElementById('senderPhone').value;
+            const service = document.getElementById('serviceType').value;
+            const msg = document.getElementById('senderMessage').value;
+
+            if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+                const subject = encodeURIComponent(`[Prime Tech Zone] ${service} - from ${name}`);
+                const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${msg}`);
+                statusEl.style.color = "#60a5fa";
+                statusEl.innerText = "Opening your email app (add your Web3Forms key in code for instant direct inbox delivery)...";
+                window.location.href = `mailto:pixelzubair32@gmail.com?subject=${subject}&body=${body}`;
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Sending...";
+            statusEl.innerText = "";
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    statusEl.style.color = "#22c55e";
+                    statusEl.innerText = "Message sent successfully! We will contact you shortly.";
+                    form.reset();
+                } else {
+                    throw new Error(result.message || "Submission failed");
+                }
+            } catch (err) {
+                statusEl.style.color = "#f87171";
+                statusEl.innerText = "Could not send directly. Please WhatsApp or email pixelzubair32@gmail.com.";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Send Message Directly";
+            }
+        }
+
+        // Initialize saved progress on load
+        loadSavedProgress();
+    </script>
+</body>
+</html>
